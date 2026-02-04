@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5*30a</title>
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <link href="https://fonts.cdnfonts.com/css/comic-sans" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+        }
+        
+        body {
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 95%;
+        }
+        
+        h1 {
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            height: 400px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        ruffle-player {
+            width: 100%;
+            height: 400px;
+            display: block;
+        }
+        
+        .info {
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .loading {
+            font-family: 'Comic Sans', 'Comic Sans MS', sans-serif !important;
+            color: #764ba2;
+            font-size: 1.2em;
+            margin: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            #game-container {
+                width: 100%;
+                height: 300px;
+            }
+            
+            ruffle-player {
+                width: 100%;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 HTML5*30a 🎮</h1>
+        <div class="subtitle">A Flash Game Mod - Powered by Ruffle</div>
+        
+        <div id="game-container">
+            <div class="loading">Loading game...</div>
+            <ruffle-player id="player"></ruffle-player>
+        </div>
+        
+        <div class="info">
+            <p><strong>NOTE:</strong> This page uses the Ruffle Flash emulator to run SWF files!</p>
+            <p><strong>HTML5*30a</strong> is an HTML5 game of the modification of BFDIA 5b, BFDIA 5*30a by Mega Mawilite.</p>
+            <p><strong>BFDIA 5*30a</strong> is a modification by <strong>Mega Mawilite</strong> of the original BFDIA 5b game created by jacknjellify. This mod features extended gameplay, new challenges, and additional content beyond the original Flash game!</p>
+        </div>
+        
+        <div class="info" style="margin-top: 30px; border-top: 2px solid #764ba2; padding-top: 20px;">
+            <p><strong>🎨 CREDITS 🎨</strong></p>
+            <p><strong>Modificator:</strong> Mega Mawilite</p>
+            <p><strong>Original Game Creators:</strong> jacknjellify (Cary and Michael Huang)</p>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener("load", () => {
+            const ruffle = window.RufflePlayer.newest();
+            const player = ruffle.createPlayer();
+            const container = document.getElementById("game-container");
+            const existingPlayer = document.getElementById("player");
+            
+            // Replace the placeholder with the actual player
+            if (existingPlayer) {
+                existingPlayer.remove();
+            }
+            
+            container.querySelector('.loading').style.display = 'none';
+            container.appendChild(player);
+            
+            // Load the SWF file
+            player.load("https://joestrawberry2.github.io/html5asterisk30a/5asterisk30a.swf");
+            
+            // Style the player
+            player.style.width = "100%";
+            player.style.height = "400px";
+        });
+    </script>
+</body>
+</html>
